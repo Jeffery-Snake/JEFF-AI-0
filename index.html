@@ -1,1 +1,65 @@
-echo '<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><title>AI 监控站</title><script src="https://cdn.tailwindcss.com"></script></head><body class="bg-black text-green-400 p-10 font-mono"><h1>System Online: 实时行情监控</h1><div id="price">Loading...</div><script>async function getPrice(){const r=await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT");const d=await r.json();document.getElementById("price").innerText="BTC: $"+parseFloat(d.price).toFixed(2)}setInterval(getPrice,3000);getPrice();</script></body></html>' > index.html
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeffery AI 交易禅室</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .zen-gradient { background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%); }
+    </style>
+</head>
+<body class="zen-gradient text-gray-200 min-h-screen flex flex-col items-center justify-center p-6 font-sans">
+    
+    <div class="mb-8 text-center">
+        <div class="inline-block px-4 py-1 border border-amber-500/50 rounded-full text-amber-500 text-sm mb-2">
+             📅 当前节气：<span id="solar-term">立夏</span> · 万物生长，心不浮躁
+        </div>
+        <h1 class="text-3xl font-light tracking-widest text-white">交易禅室</h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl">
+        <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all">
+            <div class="text-sm text-gray-400 mb-1">BTC / USDT</div>
+            <div id="btc-price" class="text-3xl font-mono text-blue-400">$- --</div>
+        </div>
+        <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-white/10 hover:border-purple-500/50 transition-all">
+            <div class="text-sm text-gray-400 mb-1">SOL / USDT</div>
+            <div id="sol-price" class="text-3xl font-mono text-purple-400">$- --</div>
+        </div>
+    </div>
+
+    <div class="mt-8 max-w-md text-center bg-amber-900/10 p-6 rounded-xl border border-amber-900/30">
+        <p class="text-amber-200/80 italic text-sm" id="zen-quote">“缘起性空，持仓从容。市场涨跌皆是幻象，守住内心即是守住财富。”</p>
+    </div>
+
+    <p class="text-[10px] text-gray-600 mt-10">Powered by AI & Cloudflare · 实时数据源：Binance API</p>
+
+    <script>
+        const quotes = [
+            "“缘起性空，持仓从容。”",
+            "“贪嗔痴是交易大忌，空仓也是一种修行。”",
+            "“不因暴涨而喜，不因暴跌而悲，稳定才是王道。”",
+            "“看破波动，放下执着。”"
+        ];
+
+        async function updateData() {
+            try {
+                const res = await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","SOLUSDT"]');
+                const data = await res.json();
+                document.getElementById('btc-price').innerText = '$' + parseFloat(data[0].price).toLocaleString();
+                document.getElementById('sol-price').innerText = '$' + parseFloat(data[1].price).toLocaleString();
+                
+                // 随机切换金句
+                if(Math.random() > 0.8) {
+                    document.getElementById('zen-quote').innerText = quotes[Math.floor(Math.random() * quotes.length)];
+                }
+            } catch (e) { console.log('Wait...'); }
+        }
+
+        setInterval(updateData, 3000);
+        updateData();
+    </script>
+</body>
+</html>
